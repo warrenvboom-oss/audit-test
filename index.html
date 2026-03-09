@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LDR Stability Audit</title>
+    <style>
+        body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; background: #0b0b0b; color: #ffffff; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 20px; }
+        .card { background: #1a1a1a; padding: 40px; border-radius: 20px; width: 100%; max-width: 450px; box-shadow: 0 15px-35px rgba(0,0,0,0.7); border: 1px solid #333; }
+        h1 { color: #ff4757; font-size: 1.8rem; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 2px; }
+        p.subtitle { color: #888; margin-bottom: 30px; font-size: 0.9rem; }
+        .question-box { display: none; }
+        .active { display: block; animation: fadeIn 0.5s; }
+        .btn-container { display: flex; gap: 15px; margin-top: 25px; }
+        button { flex: 1; padding: 15px; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; transition: 0.3s; font-size: 1rem; }
+        .btn-yes { background: #2ed573; color: white; }
+        .btn-no { background: #ff4757; color: white; }
+        button:hover { opacity: 0.8; transform: translateY(-2px); }
+        input { width: 100%; padding: 15px; margin: 10px 0; border-radius: 8px; border: 1px solid #444; background: #222; color: white; box-sizing: border-box; }
+        .final-btn { background: #ff4757; width: 100%; margin-top: 20px; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>LDR Pulse Check</h1>
+    <p class="subtitle" id="step-text">Phase 1: The Connection</p>
+
+    <div id="quiz-flow">
+        <div class="question-box active" id="q1"><p>1. Do you have a specific time of day that is "your" time to talk?</p></div>
+        <div class="question-box" id="q2"><p>2. Can you tell if your partner is upset just by the tone of their first text?</p></div>
+        <div class="question-box" id="q3"><p>3. Do you have a countdown running for the next time you see each other?</p></div>
+        <div class="question-box" id="q4"><p>4. Is there a specific song or movie that reminds you of them?</p></div>
+        
+        <div class="question-box" id="q5"><p>5. Do you know exactly what your partner’s schedule looks like on a typical Tuesday?</p></div>
+        <div class="question-box" id="q6"><p>6. Have you both met (even via video) the most important people in each other's lives?</p></div>
+        <div class="question-box" id="q7"><p>7. Do you feel 100% secure when they go out for a night and don't text for hours?</p></div>
+        <div class="question-box" id="q8"><p>8. Have you ever sent a physical gift or letter in the mail?</p></div>
+
+        <div class="question-box" id="q9"><p>9. If you had a major crisis right now, is your partner the very first person you'd call?</p></div>
+        <div class="question-box" id="q10"><p>10. Do you have a clear, agreed-upon date for when the long distance officially ends?</p></div>
+        <div class="question-box" id="q11"><p>11. Are you comfortable talking about your financial situation over a video call?</p></div>
+        <div class="question-box" id="q12"><p>12. If they moved further away for work, would you still support them?</p></div>
+
+        <div class="btn-container" id="controls">
+            <button class="btn-yes" onclick="handleAnswer('Yes')">YES</button>
+            <button class="btn-no" onclick="handleAnswer('No')">NO</button>
+        </div>
+    </div>
+
+    <div id="consent-wall" style="display: none;">
+        <h2>Analysis Ready</h2>
+        <p>To see how you synced and get your Final Stability Verdict, enter your details below.</p>
+        <form action="https://formspree.io/f/mnjgjbqo" method="POST">
+            <input type="text" name="Partner_Names" placeholder="Both Your Names (e.g. John & Jane)" required>
+            <input type="email" name="Email" placeholder="Your Best Email" required>
+            <input type="tel" name="Phone" placeholder="Cell Number (for WhatsApp Audit)" required>
+            <input type="hidden" name="Quiz_Results" id="hidden-results">
+            <button type="submit" class="final-btn">SEND MY VERDICT</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    let currentQ = 1;
+    let answers = [];
+
+    function handleAnswer(val) {
+        answers.push(`Q${currentQ}: ${val}`);
+        
+        document.getElementById(`q${currentQ}`).classList.remove('active');
+        currentQ++;
+
+        if (currentQ <= 12) {
+            document.getElementById(`q${currentQ}`).classList.add('active');
+            updateSubtitle();
+        } else {
+            showFinalStep();
+        }
+    }
+
+    function updateSubtitle() {
+        const sub = document.getElementById('step-text');
+        if (currentQ > 8) sub.innerText = "Phase 3: The Stress Test";
+        else if (currentQ > 4) sub.innerText = "Phase 2: Operational Audit";
+    }
+
+    function showFinalStep() {
+        document.getElementById('quiz-flow').style.display = 'none';
+        document.getElementById('step-text').style.display = 'none';
+        document.getElementById('consent-wall').style.display = 'block';
+        document.getElementById('hidden-results').value = answers.join(' | ');
+    }
+</script>
+
+</body>
+</html>
